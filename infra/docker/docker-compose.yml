@@ -1,0 +1,39 @@
+services:
+  backend:
+    image: shazam007/invisiable-backend:latest
+    # build:
+    #   context: ../../
+    #   dockerfile: infra/docker/Dockerfile.backend
+    container_name: invisiable-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - CORS_ORIGIN=http://localhost:5173
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - invisiable-network
+
+  frontend:
+    image: shazam007/invisiable-frontend:latest
+    # build:
+    #   context: ../../
+    #   dockerfile: infra/docker/Dockerfile.frontend
+    container_name: invisiable-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - invisiable-network
+
+networks:
+  invisiable-network:
+    driver: bridge

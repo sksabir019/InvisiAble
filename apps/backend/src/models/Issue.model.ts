@@ -1,0 +1,2 @@
+// Normalized issue schema
+export {};
