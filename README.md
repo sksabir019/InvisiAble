@@ -107,6 +107,9 @@ VITE_API_URL=http://localhost:4000
 ```
 
 ### 3. Start Development Servers
+```bash
+from the root dir, run this cmd: npm run dev
+```
 
 **Terminal 1 - Backend:**
 ```bash
